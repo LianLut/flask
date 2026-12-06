@@ -104,60 +104,60 @@ header {
 /* Контейнер для слотов */
 .slots-container {
     position: absolute;
-    top: 35%; /* Чуть подняли, чтобы большим флажкам было куда расти вниз */
+    /* 🟢 ПОДНЯЛИ ВЫШЕ: Было 35%, стало 32% (подгоните под свою картинку, если нужно) */
+    top: 32%; 
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 5px; /* Уменьшили отступ между слотами, чтобы они не пересекались */
+    gap: 5px; 
     width: 95%;
     justify-content: center;
-    align-items: flex-start; /* Картинка будет расти сверху вниз */
+    align-items: flex-start; 
     height: 60%; 
 }
 
 /* Базовый слот (пунктирная зона) */
 .drop-slot {
-    width: 14%; 
+    /* 🟢 СЛЕГКА УМЕНЬШИЛИ БОКОВЫЕ: Было 14%, стало 12.5% */
+    width: 12.5%; 
     height: 100%;
-    border: 1px dashed rgba(255, 255, 255, 0.2);
+    /* 🟢 УБРАЛИ ПУНКТИР: Делаем границу полностью прозрачной */
+    border: 1px dashed transparent; 
     border-radius: 5px;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Картинка прижата к верху рамки */
+    align-items: flex-start; 
     transition: background-color 0.3s, border-color 0.3s;
     cursor: pointer;
-    position: relative; /* Чтобы картинка могла вылезать за края */
+    position: relative; 
 }
 
-/* 🟢 УВЕЛИЧЕНИЕ ЦЕНТРАЛЬНОГО СЛОТА (Путь) */
+/* Центральный слот (Путь) */
 .drop-slot[data-slot="3"] {
-    width: 18%; /* Центральный слот шире остальных */
+    /* 🟢 ЦЕНТРАЛЬНЫЙ СЛЕГКА БОЛЬШЕ: Было 18%, стало 16% */
+    width: 16%; 
     z-index: 10;
 }
 
+/* Подсветка при наведении (чтобы было видно, куда кликать) */
 .drop-slot:hover {
     background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.5); /* Рамка появится только при наведении */
 }
 
-/* 💥 ГЛАВНОЕ ИСПРАВЛЕНИЕ: Стили для самих картинок внутри слотов */
+/* Стили для самих картинок */
 .drop-slot img {
-    width: 100%; /* Картинка занимает всю ширину слота */
-    height: auto; /* Высота подстраивается, чтобы не сплющивало */
+    width: 100%; 
+    height: auto; 
     object-fit: contain;
     border-radius: 3px;
     cursor: pointer;
     transition: transform 0.2s;
-    /* Смещение вниз, чтобы флажок "выглядывал" из-за черной линии */
-    transform: translateY(5px); 
-}
-
-/* Увеличенная картинка для центрального слота */
-.drop-slot[data-slot="3"] img {
-    transform: translateY(5px); /* Выравниваем по линии */
+    /* Смещение вниз, чтобы флажок ровно свисал с линии */
+    transform: translateY(0px); 
 }
 
 .drop-slot img:hover {
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-    transform: scale(1.02) translateY(5px); /* Легкое увеличение при наведении */
+    transform: scale(1.02); 
 }
