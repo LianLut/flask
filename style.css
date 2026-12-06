@@ -104,25 +104,22 @@ header {
 /* Контейнер для слотов */
 .slots-container {
     position: absolute;
-    /* 🟢 ПОДНЯЛИ ВЫШЕ: Было 35%, стало 32% (подгоните под свою картинку, если нужно) */
-    top: 32%; 
+    top: 32%; /* Подняли выше к линии */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 5px; 
-    width: 95%;
+    gap: 3px; /* Маленький зазор для 7 слотов */
+    width: 98%;
     justify-content: center;
     align-items: flex-start; 
     height: 60%; 
 }
 
-/* Базовый слот (пунктирная зона) */
+/* Базовый слот */
 .drop-slot {
-    /* 🟢 СЛЕГКА УМЕНЬШИЛИ БОКОВЫЕ: Было 14%, стало 12.5% */
-    width: 12.5%; 
+    width: 11.5%; /* Уменьшили, чтобы влезли все 7 */
     height: 100%;
-    /* 🟢 УБРАЛИ ПУНКТИР: Делаем границу полностью прозрачной */
-    border: 1px dashed transparent; 
+    border: 1px dashed transparent; /* Убрали видимый пунктир */
     border-radius: 5px;
     display: flex;
     justify-content: center;
@@ -134,15 +131,20 @@ header {
 
 /* Центральный слот (Путь) */
 .drop-slot[data-slot="3"] {
-    /* 🟢 ЦЕНТРАЛЬНЫЙ СЛЕГКА БОЛЬШЕ: Было 18%, стало 16% */
-    width: 16%; 
+    width: 15%; /* Центральный больше остальных */
     z-index: 10;
+}
+
+/* Крайние слоты (сферы по бокам) */
+.drop-slot[data-slot="0"],
+.drop-slot[data-slot="6"] {
+    width: 10%; /* Самые крайние чуть меньше */
 }
 
 /* Подсветка при наведении (чтобы было видно, куда кликать) */
 .drop-slot:hover {
     background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5); /* Рамка появится только при наведении */
+    border-color: rgba(255, 255, 255, 0.5); 
 }
 
 /* Стили для самих картинок */
@@ -153,7 +155,6 @@ header {
     border-radius: 3px;
     cursor: pointer;
     transition: transform 0.2s;
-    /* Смещение вниз, чтобы флажок ровно свисал с линии */
     transform: translateY(0px); 
 }
 
