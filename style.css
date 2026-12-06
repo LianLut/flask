@@ -91,7 +91,7 @@ header {
 .preview-area {
     position: relative;
     width: 100%;
-    max-width: 900px; /* Сделал предпросмотр чуть шире */
+    max-width: 900px;
     aspect-ratio: 810 / 296;
     background-image: url('images/background.png');
     background-size: cover;
@@ -104,34 +104,35 @@ header {
 /* Контейнер для слотов */
 .slots-container {
     position: absolute;
-    top: 38%; /* Немного поднял, чтобы влезли большие флажки */
+    top: 35%; /* Чуть подняли, чтобы большим флажкам было куда расти вниз */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 10px; /* Уменьшил зазор, чтобы флажки были шире */
-    width: 95%; /* Занять почти всю ширину */
+    gap: 5px; /* Уменьшили отступ между слотами, чтобы они не пересекались */
+    width: 95%;
     justify-content: center;
-    align-items: flex-end; /* Прижать флажки к низу (к линии) */
-    height: 55%; /* Высота зоны для флажков */
+    align-items: flex-start; /* Картинка будет расти сверху вниз */
+    height: 60%; 
 }
 
-/* Базовый слот для флажка */
+/* Базовый слот (пунктирная зона) */
 .drop-slot {
-    width: 15%; /* Увеличил ширину слота */
+    width: 14%; 
     height: 100%;
     border: 1px dashed rgba(255, 255, 255, 0.2);
     border-radius: 5px;
     display: flex;
     justify-content: center;
-    align-items: flex-end; /* Картинка прижата к низу слота */
+    align-items: flex-start; /* Картинка прижата к верху рамки */
     transition: background-color 0.3s, border-color 0.3s;
     cursor: pointer;
+    position: relative; /* Чтобы картинка могла вылезать за края */
 }
 
-/* 🟢 УВЕЛИЧЕНИЕ ЦЕНТРАЛЬНОГО ФЛАЖКА (Путь) */
+/* 🟢 УВЕЛИЧЕНИЕ ЦЕНТРАЛЬНОГО СЛОТА (Путь) */
 .drop-slot[data-slot="3"] {
-    width: 20%; /* Он будет шире остальных */
-    z-index: 10; /* Чтобы был поверх соседних, если они перекроются */
+    width: 18%; /* Центральный слот шире остальных */
+    z-index: 10;
 }
 
 .drop-slot:hover {
@@ -139,24 +140,24 @@ header {
     border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Флажок внутри слота */
+/* 💥 ГЛАВНОЕ ИСПРАВЛЕНИЕ: Стили для самих картинок внутри слотов */
 .drop-slot img {
-    width: 100%;
-    height: auto;
-    max-height: 100%;
+    width: 100%; /* Картинка занимает всю ширину слота */
+    height: auto; /* Высота подстраивается, чтобы не сплющивало */
     object-fit: contain;
     border-radius: 3px;
     cursor: pointer;
     transition: transform 0.2s;
     /* Смещение вниз, чтобы флажок "выглядывал" из-за черной линии */
-    transform: translateY(10px); 
+    transform: translateY(5px); 
 }
 
+/* Увеличенная картинка для центрального слота */
 .drop-slot[data-slot="3"] img {
-    /* Центральный флажок опускаем еще чуть ниже, так как он больше */
-    transform: translateY(15px); 
+    transform: translateY(5px); /* Выравниваем по линии */
 }
 
 .drop-slot img:hover {
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    transform: scale(1.02) translateY(5px); /* Легкое увеличение при наведении */
 }
