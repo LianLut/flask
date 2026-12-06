@@ -75,7 +75,6 @@ header {
     transform: scale(1.1);
 }
 
-/* Стиль для выбранного флажка */
 .flag.active {
     border-color: #4CAF50;
     box-shadow: 0 0 15px #4CAF50;
@@ -92,8 +91,8 @@ header {
 .preview-area {
     position: relative;
     width: 100%;
-    max-width: 800px;
-    aspect-ratio: 810 / 296; /* Пропорции вашей 1-й картинки (ширина/высота) */
+    max-width: 900px; /* Сделал предпросмотр чуть шире */
+    aspect-ratio: 810 / 296;
     background-image: url('images/background.png');
     background-size: cover;
     background-position: center;
@@ -105,28 +104,34 @@ header {
 /* Контейнер для слотов */
 .slots-container {
     position: absolute;
-    /* Эти параметры ставят слоты ровно под черную линию на картинке */
-    top: 42%; 
+    top: 38%; /* Немного поднял, чтобы влезли большие флажки */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 12px;
-    width: 90%;
+    gap: 10px; /* Уменьшил зазор, чтобы флажки были шире */
+    width: 95%; /* Занять почти всю ширину */
     justify-content: center;
-    height: 45%; /* Высота зоны для флажков */
+    align-items: flex-end; /* Прижать флажки к низу (к линии) */
+    height: 55%; /* Высота зоны для флажков */
 }
 
-/* Слот для одного флажка */
+/* Базовый слот для флажка */
 .drop-slot {
-    width: 14%; /* Ширина слота */
+    width: 15%; /* Увеличил ширину слота */
     height: 100%;
     border: 1px dashed rgba(255, 255, 255, 0.2);
     border-radius: 5px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-end; /* Картинка прижата к низу слота */
     transition: background-color 0.3s, border-color 0.3s;
     cursor: pointer;
+}
+
+/* 🟢 УВЕЛИЧЕНИЕ ЦЕНТРАЛЬНОГО ФЛАЖКА (Путь) */
+.drop-slot[data-slot="3"] {
+    width: 20%; /* Он будет шире остальных */
+    z-index: 10; /* Чтобы был поверх соседних, если они перекроются */
 }
 
 .drop-slot:hover {
@@ -134,7 +139,7 @@ header {
     border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Флажок, помещенный в слот */
+/* Флажок внутри слота */
 .drop-slot img {
     width: 100%;
     height: auto;
@@ -143,13 +148,15 @@ header {
     border-radius: 3px;
     cursor: pointer;
     transition: transform 0.2s;
+    /* Смещение вниз, чтобы флажок "выглядывал" из-за черной линии */
+    transform: translateY(10px); 
+}
+
+.drop-slot[data-slot="3"] img {
+    /* Центральный флажок опускаем еще чуть ниже, так как он больше */
+    transform: translateY(15px); 
 }
 
 .drop-slot img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-    object-fit: contain;
-    border-radius: 3px;
-    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
 }
