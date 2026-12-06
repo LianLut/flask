@@ -1,70 +1,84 @@
 document.addEventListener("DOMContentLoaded", () => {
     const flags = document.querySelectorAll('.flag');
     const slots = document.querySelectorAll('.drop-slot');
+    
+    let selectedFlag = null; // Переменная для хранения выбранного флажка
 
+    // --- Логика выбора флажка в инвентаре ---
     flags.forEach(flag => {
-        flag.addEventListener('dragstart', (e) => {
-            e.dataTransfer.setData('text/plain', flag.src);
-            e.dataTransfer.setData('image/alt', flag.alt);
+        flag.addEventListener('click', () => {
+            // Убираем подсветку со всех флажков
+            flags.forEach(f => f.classList.remove('active'));
             
-            let categoryId = flag.parentElement.id;
-            if (categoryId === 'childhood-list' || categoryId === 'adult-list') {
-                e.dataTransfer.setData('type', 'age');
-            } else if (categoryId === 'sphere-list') {
-                e.dataTransfer.setData('type', 'sphere');
-            } else if (categoryId === 'path-list') {
-                e.dataTransfer.setData('type', 'path');
+            // Если кликнули на тот же флажок, что уже выбран - отменяем выбор
+            if (selectedFlag === flag) {
+                selectedFlag = null;
+                return;
             }
+
+            // Запоминаем флажок и подсвечиваем его
+            selectedFlag = {
+                src: flag.src,
+                alt: flag.alt,
+                category: flag.parentElement.id
+            };
+            flag.classList.add('active');
         });
     });
 
+    // --- Логика установки флажка в слот ---
     slots.forEach(slot => {
-        slot.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            slot.classList.add('drag-over');
-        });
+        slot.addEventListener('click', (e) => {
+            // Если кликнули на уже стоящий там флажок, удаляем его
+            if (e.target.tagName === 'IMG') {
+                e.target.remove();
+                return;
+            }
 
-        slot.addEventListener('dragleave', () => {
-            slot.classList.remove('drag-over');
-        });
+            // Если ничего не выбрано в инвентаре - ничего не делаем
+            if (!selectedFlag) {
+                alert('Сначала выберите флажок в списке выше!');
+                return;
+            }
 
-        slot.addEventListener('drop', (e) => {
-            e.preventDefault();
-            slot.classList.remove('drag-over');
-
-            const imageSrc = e.dataTransfer.getData('text/plain');
-            const type = e.dataTransfer.getData('type');
             const slotNumber = parseInt(slot.getAttribute('data-slot'));
-
             let isValid = false;
-            if ((slotNumber === 1 || slotNumber === 5) && type === 'sphere') isValid = true;
-            if (slotNumber === 2 && type === 'age' && e.dataTransfer.getData('image/alt').includes('Детство')) isValid = true;
-            if (slotNumber === 3 && type === 'path') isValid = true;
-            if (slotNumber === 4 && type === 'age' && e.dataTransfer.getData('image/alt').includes('Взросление')) isValid = true;
 
+            // Проверка соответствия категорий слотам
+            // Слот 1 и 5 = Сферы
+            // Слот 2 = Детство
+            // Слот 3 = Путь
+            // Слот 4 = Взросление
+            if ((slotNumber === 1 || slotNumber === 5) && selectedFlag.category === 'sphere-list') isValid = true;
+            if (slotNumber === 2 && selectedFlag.category === 'childhood-list') isValid = true;
+            if (slotNumber === 3 && selectedFlag.category === 'path-list') isValid = true;
+            if (slotNumber === 4 && selectedFlag.category === 'adult-list') isValid = true;
+
+            // Проверка на дубликат сферы (1 и 5 место)
             if (isValid && (slotNumber === 1 || slotNumber === 5)) {
                 const otherSlotNumber = slotNumber === 1 ? 5 : 1;
                 const otherSlot = document.querySelector(`.drop-slot[data-slot="${otherSlotNumber}"]`);
                 const otherImg = otherSlot.querySelector('img');
                 
-                if (otherImg && otherImg.src === imageSrc) {
+                if (otherImg && otherImg.src === selectedFlag.src) {
                     alert('Нельзя использовать одну и ту же сферу дважды!');
-                    isValid = false;
+                    return;
                 }
             }
 
             if (isValid) {
+                // Очищаем слот и ставим туда флажок
                 slot.innerHTML = '';
                 const newImg = document.createElement('img');
-                newImg.src = imageSrc;
-                newImg.alt = e.dataTransfer.getData('image/alt');
+                newImg.src = selectedFlag.src;
+                newImg.alt = selectedFlag.alt;
                 newImg.title = "Кликните, чтобы убрать";
                 
-                newImg.addEventListener('click', () => {
-                    newImg.remove();
-                });
-
                 slot.appendChild(newImg);
+
+                // Снимаем выделение после установки (опционально, для удобства)
+                flags.forEach(f => f.classList.remove('active'));
+                selectedFlag = null;
             } else {
                 alert('Этот флажок не подходит для этого места!');
             }
