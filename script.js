@@ -44,25 +44,32 @@ document.addEventListener("DOMContentLoaded", () => {
             const slotNumber = parseInt(slot.getAttribute('data-slot'));
             let isValid = false;
 
-            // Проверка соответствия категорий слотам
-            // Слот 1 и 5 = Сферы
+            // 🟢 ПРОВЕРКА СООТВЕТСТВИЯ СЛОТОВ:
+            // Слоты 0, 1, 5, 6 = Сферы
             // Слот 2 = Детство
-            // Слот 3 = Путь
+            // Слот 3 = Путь (по центру)
             // Слот 4 = Взросление
-            if ((slotNumber === 1 || slotNumber === 5) && selectedFlag.category === 'sphere-list') isValid = true;
+            
+            const isSphereSlot = (slotNumber === 0 || slotNumber === 1 || slotNumber === 5 || slotNumber === 6);
+            
+            if (isSphereSlot && selectedFlag.category === 'sphere-list') isValid = true;
             if (slotNumber === 2 && selectedFlag.category === 'childhood-list') isValid = true;
             if (slotNumber === 3 && selectedFlag.category === 'path-list') isValid = true;
             if (slotNumber === 4 && selectedFlag.category === 'adult-list') isValid = true;
 
-            // Проверка на дубликат сферы (1 и 5 место)
-            if (isValid && (slotNumber === 1 || slotNumber === 5)) {
-                const otherSlotNumber = slotNumber === 1 ? 5 : 1;
-                const otherSlot = document.querySelector(`.drop-slot[data-slot="${otherSlotNumber}"]`);
-                const otherImg = otherSlot.querySelector('img');
-                
-                if (otherImg && otherImg.src === selectedFlag.src) {
-                    alert('Нельзя использовать одну и ту же сферу дважды!');
-                    return;
+            // Проверка на дубликаты сфер (нельзя ставить одинаковые сферы на разные места)
+            if (isValid && isSphereSlot) {
+                const allSphereSlots = [0, 1, 5, 6];
+                for (let s of allSphereSlots) {
+                    if (s !== slotNumber) {
+                        const otherSlot = document.querySelector(`.drop-slot[data-slot="${s}"]`);
+                        const otherImg = otherSlot.querySelector('img');
+                        
+                        if (otherImg && otherImg.src === selectedFlag.src) {
+                            alert('Нельзя использовать одну и ту же сферу дважды!');
+                            return;
+                        }
+                    }
                 }
             }
 
@@ -76,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 slot.appendChild(newImg);
 
-                // Снимаем выделение после установки (опционально, для удобства)
+                // Снимаем выделение после установки
                 flags.forEach(f => f.classList.remove('active'));
                 selectedFlag = null;
             } else {
